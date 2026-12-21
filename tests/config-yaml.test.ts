@@ -97,6 +97,6 @@ test('malformed operations are refused before anything is written', () => {
     [{ op: 'set', path: ['__proto__', 'polluted'], value: 'x' }],
     [{ op: 'set', path: ['a'], value: 'x'.repeat(2_000_000) }],
   ]) {
-    assert.throws(() => parseOps(ops as any, {}), undefined, JSON.stringify(ops).slice(0, 80));
+    assert.throws(() => parseOps(ops as any, {}), Error, JSON.stringify(ops).slice(0, 80));
   }
 });
