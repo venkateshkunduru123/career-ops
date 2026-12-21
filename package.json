@@ -9,6 +9,8 @@
     "node": ">=24.0.0"
   },
   "scripts": {
+    "app": "node scripts/dev.mjs --app",
+    "app:sandbox": "node scripts/dev.mjs --app --sandbox",
     "dev": "node scripts/dev.mjs",
     "dev:sandbox": "node scripts/dev.mjs --sandbox",
     "build": "vite build",
