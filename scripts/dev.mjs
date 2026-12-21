@@ -5,6 +5,9 @@
 //   node scripts/dev.mjs --start         production: API server serving dist/
 //   node scripts/dev.mjs --sandbox       use the sandbox data root (.sandbox/data)
 //                                        instead of the real career-ops files
+//
+// Environment: CAREER_OPS_UI_PORT (API, default 4310), CAREER_OPS_UI_DEV_PORT
+// (Vite, default 4311), CAREER_OPS_UI_SANDBOX (sandbox folder, default .sandbox).
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
@@ -17,8 +20,9 @@ const env = { ...process.env };
 if (args.has('--sandbox')) {
   const made = spawnSync(process.execPath, [path.join(UI_ROOT, 'scripts', 'make-sandbox.mjs'), '--if-missing'], { stdio: 'inherit', env });
   if (made.status !== 0) process.exit(made.status ?? 1);
-  env.CAREER_OPS_ROOT = path.join(UI_ROOT, '.sandbox', 'data');
-  env.CAREER_OPS_UI_STATE = path.join(UI_ROOT, '.sandbox', 'state');
+  const sandbox = path.resolve(UI_ROOT, env.CAREER_OPS_UI_SANDBOX || '.sandbox');
+  env.CAREER_OPS_ROOT = path.join(sandbox, 'data');
+  env.CAREER_OPS_UI_STATE = path.join(sandbox, 'state');
   delete env.CAREER_OPS_DATA_DIR;
   console.log('Using SANDBOX data. Your real career-ops files are not touched.');
 }

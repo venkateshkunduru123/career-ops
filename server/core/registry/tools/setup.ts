@@ -18,4 +18,23 @@ export const SETUP_TOOLS: ToolDef[] = [
     baseArgs: ['check'], needs: ['network'],
     params: [{ name: 'force', label: 'Ignore the dismissed version', kind: 'flag', flag: '--force' }],
   },
+  {
+    id: 'update-apply', script: 'update-system.mjs', title: 'Install the career-ops update', group: 'system', output: 'text', writes: true, long: true,
+    writesWhat: 'career-ops system files (scripts, modes, templates) are replaced by the new release. Your CV, profile, tracker and reports are not touched',
+    description: 'Installs the latest published career-ops release into your checkout.',
+    baseArgs: ['apply', '--confirm'], needs: ['network'], params: [],
+  },
+  {
+    id: 'update-dismiss', script: 'update-system.mjs', title: 'Skip this career-ops version', group: 'system', output: 'text', writes: true,
+    writesWhat: 'a small marker so this version is not offered again',
+    description: 'Stops offering one version. A newer release will be offered again.',
+    baseArgs: ['dismiss'],
+    params: [{ name: 'version', label: 'Version to skip', kind: 'string', flag: '--version', required: true, placeholder: '2.1.0' }],
+  },
+  {
+    id: 'update-rollback', script: 'update-system.mjs', title: 'Undo the last career-ops update', group: 'system', output: 'text', writes: true, long: true,
+    writesWhat: 'career-ops system files are restored to the version before the last update',
+    description: 'Rolls the checkout back to the state before the last update.',
+    baseArgs: ['rollback'], params: [],
+  },
 ];

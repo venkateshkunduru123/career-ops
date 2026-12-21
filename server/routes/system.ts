@@ -62,7 +62,7 @@ export default async function systemRoutes(app: FastifyInstance): Promise<void> 
       careerOpsVersion: problem ? null : readVersion(settings.codeRoot),
       agent: { bin: settings.agent.bin, resolved: cli?.resolved ?? null, version: cli ? await cliVersion() : null, model: settings.agent.model },
       locks: settingsLocks(),
-      sandbox: path.resolve(data).startsWith(path.join(UI_ROOT, '.sandbox')),
+      sandbox: path.relative(UI_ROOT, path.resolve(data)).startsWith('.sandbox'),
     };
   });
 

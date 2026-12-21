@@ -13,6 +13,8 @@ import { TRACKER_TOOLS } from './tools/tracker.ts';
 import { ANALYTICS_TOOLS } from './tools/analytics.ts';
 import { CV_TOOLS } from './tools/cv.ts';
 import { NETWORK_TOOLS } from './tools/network.ts';
+import { CONFIG_TOOLS } from './tools/config.ts';
+import { INTERVIEW_TOOLS } from './tools/interview.ts';
 
 export const TOOLS: ToolDef[] = [
   ...SETUP_TOOLS,
@@ -21,6 +23,8 @@ export const TOOLS: ToolDef[] = [
   ...ANALYTICS_TOOLS,
   ...CV_TOOLS,
   ...NETWORK_TOOLS,
+  ...CONFIG_TOOLS,
+  ...INTERVIEW_TOOLS,
 ];
 
 const byId = new Map<string, ToolDef>();

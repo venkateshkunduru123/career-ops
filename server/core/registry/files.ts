@@ -8,7 +8,7 @@ export const FILES: FileDef[] = [
   {
     id: 'cv', path: 'cv.md', title: 'CV', group: 'profile', format: 'markdown',
     description: 'Your canonical CV. Every tailored CV, cover letter and evaluation is generated from it.',
-    template: 'examples/cv-example.md', usedBy: 'Every evaluation and document', editorRoute: '/cv',
+    template: 'examples/cv-example.md', usedBy: 'Every evaluation and document', editorRoute: '/documents/cv',
   },
   {
     id: 'profile', path: 'config/profile.yml', title: 'Profile', group: 'profile', format: 'yaml',

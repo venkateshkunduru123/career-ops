@@ -15,7 +15,8 @@ import { fileURLToPath } from 'node:url';
 
 const UI_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CODE = path.resolve(process.env.CAREER_OPS_CODE_ROOT || path.join(UI_ROOT, '..', 'career-ops'));
-const SANDBOX = path.join(UI_ROOT, '.sandbox');
+// CAREER_OPS_UI_SANDBOX lets several sandboxes exist side by side (one per parallel task).
+const SANDBOX = path.resolve(UI_ROOT, process.env.CAREER_OPS_UI_SANDBOX || '.sandbox');
 const DATA = path.join(SANDBOX, 'data');
 
 if (!existsSync(path.join(CODE, 'doctor.mjs'))) {
