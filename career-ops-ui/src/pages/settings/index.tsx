@@ -21,7 +21,6 @@ const SECTIONS: Array<{ label: string; items: Entry[] }> = [
     label: 'About you',
     items: [
       { to: '/settings/profile', label: 'Profile', fileId: 'profile' },
-      { to: '/documents/cv', label: 'CV', fileId: 'cv' },
       { to: '/settings/file/article-digest', label: 'Proof points', fileId: 'article-digest' },
       { to: '/settings/file/cv-facts', label: 'CV fact rules', fileId: 'cv-facts' },
     ],

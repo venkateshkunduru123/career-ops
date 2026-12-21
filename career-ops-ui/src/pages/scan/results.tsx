@@ -115,7 +115,7 @@ export default function Results() {
   if (facets.error) return <ErrorBlock error={facets.error} onRetry={() => void facets.refetch()} />;
   if (!facets.data?.exists || facets.data.total === 0) {
     return (
-      <EmptyState icon={<Search />} title="No scan history yet" action={<LinkButton to="/scan" variant="primary">Go to Scan</LinkButton>}>
+      <EmptyState icon={<Search />} title="No scan history yet">
         Every posting a scan looks at is recorded here, with the reason it was kept or skipped. Run your first scan to fill it.
       </EmptyState>
     );

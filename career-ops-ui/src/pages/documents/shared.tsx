@@ -21,29 +21,14 @@ export function useReportRefs() {
   return useQuery({ queryKey: ['documents', 'reports'], queryFn: () => api.get<ReportRef[]>('/documents/reports'), staleTime: 10_000 });
 }
 
-export function useCvStructure(enabled = true) {
-  return useQuery({ queryKey: ['documents', 'cv-structure'], queryFn: () => api.get<CvStructure>('/documents/cv/structure'), staleTime: 5_000, enabled });
-}
-
-export function useTemplates() {
-  return useQuery({ queryKey: ['documents', 'templates'], queryFn: () => api.get<TemplateListing>('/documents/templates'), staleTime: 5_000 });
-}
-
 export function useVoice() {
   return useQuery({ queryKey: ['documents', 'voice'], queryFn: () => api.get<VoiceListing>('/documents/voice'), staleTime: 5_000 });
-}
-
-export function useSources() {
-  return useQuery({ queryKey: ['documents', 'sources'], queryFn: () => api.get<SourceDoc[]>('/documents/sources'), staleTime: 5_000 });
 }
 
 // ---- layout ------------------------------------------------------------------
 
 const TABS = [
-  { value: '/documents', label: 'Generated documents' },
-  { value: '/documents/cv', label: 'Your CV' },
-  { value: '/documents/checks', label: 'Before you send' },
-  { value: '/documents/templates', label: 'CV templates' },
+  { value: '/documents', label: 'Before you send' },
   { value: '/documents/voice', label: 'Voice & samples' },
 ];
 
@@ -83,34 +68,6 @@ export function ReportSelect({ value, onChange, reports, emptyLabel }: { value: 
  * which application it is for (a picker, not a number to remember), then shows
  * the usual launcher with that report filled in.
  */
-export function WorkflowButton({ modeId, children, reports, ...button }: {
-  modeId: string; children: ReactNode; reports: ReportRef[];
-} & Omit<ButtonProps, 'onClick'>) {
-  const [open, setOpen] = useState(false);
-  const [report, setReport] = useState('');
-  const modes = useModes();
-  const mode = modes.data?.modes.find((m) => m.id === modeId);
-  return (
-    <>
-      <Button icon={<Sparkles className="size-4" />} {...button} onClick={() => setOpen(true)}>{children}</Button>
-      <Dialog open={open} onClose={() => setOpen(false)} size="lg" title={mode?.title ?? 'Start workflow'}>
-        {open && (
-          <div className="space-y-4">
-            <Field
-              label="Which application is it for?"
-              help={reports.length ? 'These are the jobs you have evaluated. The number is filled in below for you.' : 'You have no evaluations yet. Evaluate a job first, or give the posting address below.'}
-            >
-              <ReportSelect value={report} onChange={setReport} reports={reports} emptyLabel={reports.length ? 'Choose an evaluated job…' : 'No evaluated jobs yet'} />
-            </Field>
-            <div className="border-t border-line pt-4">
-              <ModeLauncher key={report} modeId={modeId} preset={report ? { report } : undefined} />
-            </div>
-          </div>
-        )}
-      </Dialog>
-    </>
-  );
-}
 
 // ---- files -------------------------------------------------------------------
 

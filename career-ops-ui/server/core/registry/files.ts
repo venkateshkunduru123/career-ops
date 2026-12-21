@@ -6,11 +6,6 @@ import type { FileDef } from '../../../shared/types.ts';
 export const FILES: FileDef[] = [
   // ---- who you are ----
   {
-    id: 'cv', path: 'cv.md', title: 'CV', group: 'profile', format: 'markdown',
-    description: 'Your canonical CV. Every tailored CV, cover letter and evaluation is generated from it.',
-    template: 'examples/cv-example.md', usedBy: 'Every evaluation and document', editorRoute: '/documents/cv',
-  },
-  {
     id: 'profile', path: 'config/profile.yml', title: 'Profile', group: 'profile', format: 'yaml',
     description: 'Identity, target roles, compensation, location, language and output preferences.',
     template: 'config/profile.example.yml', usedBy: 'Every mode', editorRoute: '/settings/profile',
@@ -90,14 +85,6 @@ export const FILES: FileDef[] = [
   },
 
   // ---- key data files ----
-  {
-    id: 'pipeline', path: 'data/pipeline.md', title: 'Inbox (pipeline)', group: 'data', format: 'markdown', optional: true,
-    description: 'Pending job URLs waiting to be evaluated.', usedBy: 'Scanner, pipeline mode', editorRoute: '/inbox',
-  },
-  {
-    id: 'tracker', path: 'data/applications.md', title: 'Applications tracker', group: 'data', format: 'markdown', optional: true,
-    description: 'The source of truth for every application and its status.', usedBy: 'Everything', editorRoute: '/applications',
-  },
   {
     id: 'story-bank', path: 'interview-prep/story-bank.md', title: 'Story bank', group: 'data', format: 'markdown', optional: true,
     description: 'Your accumulated STAR+R interview stories.', template: 'templates/story-bank.template.md', usedBy: 'Interview prep, apply',

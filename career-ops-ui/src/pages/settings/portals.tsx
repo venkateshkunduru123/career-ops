@@ -13,7 +13,7 @@ export default function PortalsSettings() {
       description="Which job titles, places and companies the scanner looks for. Saving changes only what you edited: the long, commented portals.yml file keeps its comments, order and layout."
       tabs={portalsTabs}
       advancedNotes={PORTALS_NOTES}
-      actions={<LinkButton size="sm" to="/scan">Open the scanner</LinkButton>}
+      actions={<LinkButton size="sm" to="/scan">Scan history</LinkButton>}
       missing={<>The scanner configuration lists your title keywords, location rules and the companies whose careers pages are checked. Creating it copies career-ops' example with its pre-configured companies, which you then tune here.</>}
     />
   );

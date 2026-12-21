@@ -1,6 +1,8 @@
 # Career Ops UI
 
-A local web app that puts all of [career-ops](..) behind a browser: every script, every AI mode, every configuration file. The person using it should never need a terminal or a text editor.
+A local web app for what [career-ops](..)'s own web UI (`../web/`) does not offer: full configuration editing, the remaining AI workflows, every script, and the pages around them. The person uses both.
+
+**Do not add a feature `../web/` already provides** (inbox, running or scheduling scans, tracker, reports, follow-ups, CV editor and templates, generated documents, evaluate/PDF/cover/apply flows, funnel and skill-gap analytics). Check `../web/src/app` first. The scripts catalogue under Tools is the one intentional overlap.
 
 This folder, `career-ops-ui/`, lives inside a **fork** of career-ops. The folder around it (`..`) is the upstream project, which the fork pulls updates from often.
 

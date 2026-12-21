@@ -75,7 +75,7 @@ export default function Health() {
   if (!health.data?.exists || rows.length === 0) {
     return (
       <div className="space-y-5">
-        <EmptyState icon={<HeartPulse />} title="No health record yet" action={<LinkButton to="/scan" variant="primary">Go to Scan</LinkButton>}>
+        <EmptyState icon={<HeartPulse />} title="No health record yet">
           After each saved scan, the scanner notes for every company whether its job board answered. Run a scan and the record appears here. You can check the boards directly below at any time.
         </EmptyState>
         <RepairTools audit={null} />

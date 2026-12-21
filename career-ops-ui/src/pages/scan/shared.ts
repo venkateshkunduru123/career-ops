@@ -44,23 +44,8 @@ export type HealthData = { exists: boolean; mtime?: string | null; rows: HealthR
 
 export type Ledger = { exists: boolean; path: string; header: string[]; rows: string[][]; total: number };
 
-export type ScheduleTiming =
-  | { kind: 'interval'; every: number; unit: 'minutes' | 'hours' | 'days' }
-  | { kind: 'weekly'; weekdays: number[]; time: string };
-export type ScheduleOptions = { company?: string; since?: number; verify?: boolean; dryRun?: boolean };
-export type Schedule = {
-  id: string; name: string; enabled: boolean; timing: ScheduleTiming; options: ScheduleOptions; createdAt: string;
-  lastRunAt: string | null; lastJobId: string | null; lastNote: string | null; nextRunAt: string | null;
-  lastJob: Pick<JobRecord, 'id' | 'status' | 'summary' | 'endedAt'> | null;
-};
-export type SchedulesData = { schedules: Schedule[]; info: { minIntervalMinutes: number; tickSeconds: number; running: boolean }; running: JobRecord | null; now: string };
-
 // ---- hooks -------------------------------------------------------------------
 // Keys start with 'scan' so invalidateData() refreshes them after any run.
-
-export function useOverview(refetchMs?: number) {
-  return useQuery({ queryKey: ['scan', 'overview'], queryFn: () => api.get<Overview>('/scan/overview'), staleTime: 3_000, refetchInterval: refetchMs });
-}
 
 export function useHistoryFacets() {
   return useQuery({ queryKey: ['scan', 'facets'], queryFn: () => api.get<HistoryFacets>('/scan/history/facets'), staleTime: 30_000 });
@@ -86,10 +71,6 @@ export function useHealth() {
 
 export function useLedger(name: 'dead-boards' | 'coverage-misses') {
   return useQuery({ queryKey: ['scan', 'ledger', name], queryFn: () => api.get<Ledger>(`/scan/ledger/${name}`), staleTime: 15_000 });
-}
-
-export function useSchedules() {
-  return useQuery({ queryKey: ['scan', 'schedules'], queryFn: () => api.get<SchedulesData>('/scan/schedules'), refetchInterval: 10_000 });
 }
 
 // ---- what each scan status means ---------------------------------------------------
@@ -276,17 +257,6 @@ export function parseScanSummary(text: string): ScanSummary | null {
 }
 
 // ---- small helpers -----------------------------------------------------------------
-
-export const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-
-export function describeTiming(t: ScheduleTiming): string {
-  if (t.kind === 'interval') {
-    const unit = t.every === 1 ? t.unit.replace(/s$/, '') : t.unit;
-    return t.every === 1 ? `Every ${unit}` : `Every ${t.every} ${unit}`;
-  }
-  const days = t.weekdays.length === 7 ? 'Every day' : t.weekdays.join(',') === '1,2,3,4,5' ? 'Weekdays' : t.weekdays.map((d) => WEEKDAYS[d]).join(', ');
-  return `${days} at ${t.time}`;
-}
 
 export function num(v: unknown): number {
   const n = Number(v);

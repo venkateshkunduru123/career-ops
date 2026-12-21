@@ -1,6 +1,14 @@
 # Career Ops UI
 
-A local web app for [career-ops](https://github.com/santifer/career-ops): everything it can do, from the browser. No terminal, no text editor.
+The companion to career-ops' own web UI (`../web/`): it offers only what that one does not. Use the two side by side; they read and write the same files.
+
+| Do this in `web/` (`npm run ui` in the career-ops folder, port 3000) | Do this here (port 4310) |
+|---|---|
+| Inbox, evaluating postings, running and scheduling scans | Past scan results, run trends, board health, discovery tools |
+| Tracker, reports, comparing roles, follow-ups | Interviews, contacts, employer replies, offers, outcomes |
+| CV editor and Studio, templates, documents, applying | Pre-send fact and ATS checks, writing samples |
+| Funnel, patterns, skill gaps | Pay, deadlines, re-evaluation, score calibration |
+| | Every configuration file, the other AI workflows, every script, all your folders, updates |
 
 It runs on your own computer, talks only to `localhost`, and drives the career-ops checkout it sits in without changing any of career-ops' code.
 
@@ -41,20 +49,16 @@ echo career-ops-ui/ >> config/local-paths.txt
 
 | Page | What you do there |
 |---|---|
-| **Today** | Paste a job posting to evaluate it; see what needs attention |
-| **Inbox** | Postings waiting for a decision: evaluate, skip, add more |
-| **Scanner** | Scan company job boards, see what was found and why things were filtered, schedule scans |
-| **Applications** | Your tracker as a table or a board; change statuses, add notes, open any application |
-| **Reports** | Every evaluation report; compare roles side by side |
-| **CV & documents** | Edit your CV, see generated CVs and cover letters, run the pre-send checks, manage templates |
-| **Interviews** | Prep notes, practice, debriefs, your story bank, assessments |
-| **Outreach** | Contacts, follow-ups, employer replies, outreach and offer workflows |
-| **Insights** | Funnel, patterns, pay, skill gaps, timing |
-| **Assistant** | Run any career-ops AI workflow from a form, or ask in your own words |
+| **Assistant** | Run career-ops AI workflows from a form, or ask in your own words |
+| **Interviews** | Prep, practice, debriefs, story bank, assessments |
+| **Outreach** | Contacts, employer replies, emails and offers, UK sponsor check |
+| **Checks & voice** | Check a CV before sending; your writing samples |
+| **Scan history** | What scans saw and why, run trends, board health, discovery |
+| **Insights** | Pay, timing, weekly review |
 | **Tools** | Every career-ops script with a form for its options |
-| **Activity** | Everything that ran, with its log |
+| **Activity** | Everything that ran here, with its log |
 | **Settings** | Every configuration file: profile, targeting, scanner, plugins, secrets, updates |
-| **Files** | Browse and edit every file you own |
+| **Files** | Browse and edit every folder you own |
 
 Press **Ctrl+K** anywhere to search pages, workflows, tools and files.
 

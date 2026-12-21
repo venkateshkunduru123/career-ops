@@ -291,7 +291,7 @@ export function ChecksPage() {
 
       {docs.error && <ErrorBlock error={docs.error} onRetry={() => void docs.refetch()} />}
       {!asked && docs.data && options.length === 0 && (
-        <EmptyState title="No generated document to check yet" action={<LinkButton to="/documents">Generated documents</LinkButton>}>
+        <EmptyState title="No generated document to check yet">
           Make a tailored CV first. You can still check your own CV against a job: choose "Your CV" above and the job to compare with.
         </EmptyState>
       )}

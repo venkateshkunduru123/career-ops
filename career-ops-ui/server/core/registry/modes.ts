@@ -18,7 +18,7 @@ const role: ModeInput = { name: 'role', label: 'Role', kind: 'string' };
 const notes: ModeInput = { name: 'notes', label: 'Details', kind: 'text' };
 const req = (input: ModeInput): ModeInput => ({ ...input, required: true });
 
-export const MODES: ModeDef[] = [
+const ALL_MODES: ModeDef[] = [
   // ---- evaluate ----
   {
     id: 'auto-pipeline', title: 'Evaluate a posting (full pipeline)', group: 'evaluate', file: 'auto-pipeline.md', scope: 'write',
@@ -268,6 +268,10 @@ export const MODES: ModeDef[] = [
     inputs: [{ ...notes, label: 'Request (optional)' }],
   },
 ];
+
+/** Workflows the main career-ops web UI already offers; this app leaves them out. */
+const IN_MAIN_WEB_UI = new Set(['auto-pipeline', 'oferta', 'ofertas', 'capture', 'pdf', 'cover', 'apply']);
+export const MODES: ModeDef[] = ALL_MODES.filter((m) => !IN_MAIN_WEB_UI.has(m.id));
 
 export function getMode(id: string): ModeDef | null {
   return MODES.find((m) => m.id === id) ?? null;

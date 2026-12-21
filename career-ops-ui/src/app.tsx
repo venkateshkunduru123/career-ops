@@ -1,18 +1,14 @@
 // App shell: sidebar, command palette, and the route table.
 import { Loader2, Monitor, Moon, PanelLeftClose, PanelLeftOpen, Search, Sun, TriangleAlert } from 'lucide-react';
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { Link, NavLink, Route, Routes, useLocation } from 'react-router';
+import { Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router';
 import { CommandPalette } from './components/command-palette.tsx';
 import { Badge, Callout, cx, Kbd, LoadingBlock, Page } from './components/ui.tsx';
 import { useDoctor, useJobs, useSystemStatus } from './lib/queries.ts';
 import { useTheme, type ThemeChoice } from './lib/theme.ts';
 import { NAV } from './nav.ts';
 
-const Today = lazy(() => import('./pages/today.tsx'));
-const InboxPage = lazy(() => import('./pages/inbox.tsx'));
 const ScanPage = lazy(() => import('./pages/scan.tsx'));
-const ApplicationsPage = lazy(() => import('./pages/applications.tsx'));
-const ReportsPage = lazy(() => import('./pages/reports.tsx'));
 const DocumentsPage = lazy(() => import('./pages/documents.tsx'));
 const InterviewPage = lazy(() => import('./pages/interview.tsx'));
 const NetworkPage = lazy(() => import('./pages/network.tsx'));
@@ -38,7 +34,7 @@ function Sidebar({ collapsed, onToggle, onSearch }: { collapsed: boolean; onTogg
   return (
     <aside className={cx('no-print flex h-full shrink-0 flex-col border-r border-line bg-surface transition-[width] duration-150', collapsed ? 'w-[60px]' : 'w-[232px]')}>
       <div className={cx('flex h-14 items-center gap-2 border-b border-line', collapsed ? 'justify-center px-2' : 'px-4')}>
-        <Link to="/" className="flex items-center gap-2.5" title="Career Ops">
+        <Link to="/assistant" className="flex items-center gap-2.5" title="Career Ops">
           <span className="flex size-8 items-center justify-center rounded-lg bg-accent text-accent-ink">
             <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M4 17l5-9 4 6 2.5-3.5L20 17" />
@@ -125,7 +121,7 @@ function CheckoutProblem() {
 function NotFound() {
   return (
     <Page width="narrow">
-      <Callout tone="info" title="Nothing here">That page does not exist. <Link className="text-accent hover:underline" to="/">Go to Today</Link>.</Callout>
+      <Callout tone="info" title="Nothing here">That page does not exist. <Link className="text-accent hover:underline" to="/assistant">Go to the Assistant</Link>.</Callout>
     </Page>
   );
 }
@@ -162,11 +158,8 @@ export function App() {
         <CheckoutProblem />
         <Suspense fallback={<LoadingBlock />}>
           <Routes>
-            <Route path="/" element={<Today />} />
-            <Route path="/inbox/*" element={<InboxPage />} />
+            <Route path="/" element={<Navigate to="/assistant" replace />} />
             <Route path="/scan/*" element={<ScanPage />} />
-            <Route path="/applications/*" element={<ApplicationsPage />} />
-            <Route path="/reports/*" element={<ReportsPage />} />
             <Route path="/documents/*" element={<DocumentsPage />} />
             <Route path="/interview/*" element={<InterviewPage />} />
             <Route path="/network/*" element={<NetworkPage />} />

@@ -86,7 +86,7 @@ export default function Runs() {
   if (runs.error) return <ErrorBlock error={runs.error} onRetry={() => void runs.refetch()} />;
   if (!runs.data?.exists || list.length === 0) {
     return (
-      <EmptyState icon={<History />} title="No saved runs yet" action={<LinkButton to="/scan" variant="primary">Go to Scan</LinkButton>}>
+      <EmptyState icon={<History />} title="No saved runs yet">
         Each scan that saves its results adds one line of counters here: how many postings it looked at, how many each filter removed, how many reached your inbox. Previews are not recorded.
       </EmptyState>
     );

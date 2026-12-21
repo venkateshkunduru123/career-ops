@@ -1,17 +1,13 @@
 // Scanner routes: what the scans found, how the runs went, which boards are
-// healthy, and the in-app schedule. Registered under /api by server/index.ts.
+// healthy. Registered under /api by server/index.ts.
 //
 // Everything here READS career-ops data. The scanner's own files are written
-// only by the scanner scripts (started through the tool catalogue); schedules
-// live in this app's state folder.
+// only by the scanner scripts (started through the tool catalogue).
 import type { FastifyInstance } from 'fastify';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { parse as parseYaml } from 'yaml';
 import { HttpError, resolveUserFile } from '../core/paths.ts';
 import { upstream } from '../core/upstream.ts';
-import {
-  createSchedule, deleteSchedule, listSchedules, runningScan, runScheduleNow, schedulerInfo, startScheduler, stopScheduler, updateSchedule,
-} from '../core/scheduler.ts';
 
 type Stat = { exists: boolean; size: number; mtime: string | null; mtimeMs: number };
 
@@ -339,28 +335,6 @@ const EXTRA_TSV: Record<string, string> = {
 // ---- routes ------------------------------------------------------------------------
 
 export default async function scanRoutes(app: FastifyInstance): Promise<void> {
-  startScheduler();
-  app.addHook('onClose', async () => {
-    stopScheduler();
-  });
-
-  // Everything the Scan tab needs at a glance.
-  app.get('/scan/overview', async () => {
-    const [history, runsFile, health, portals, consent] = await Promise.all([
-      resolveUserFile(HISTORY_FILE), resolveUserFile('data/scan-runs.tsv'), resolveUserFile('data/portal-health.tsv'), portalsInfo(), mapConsent(),
-    ]);
-    const runsStat = statOf(runsFile.abs);
-    const runs = runsStat.exists ? readRuns(runsFile.abs).runs : [];
-    return {
-      files: { history: publicStat(statOf(history.abs)), runs: publicStat(runsStat), health: publicStat(statOf(health.abs)) },
-      lastRun: runs.length ? runs[runs.length - 1] : null,
-      runCount: runs.length,
-      running: runningScan(),
-      portals: { exists: portals.exists, error: portals.error, companies: portals.companies, enabledCount: portals.companies.filter((c) => c.enabled).length },
-      map: { setting: portals.map, consent },
-    };
-  });
-
   app.get('/scan/history/facets', async () => {
     const { abs } = await resolveUserFile(HISTORY_FILE);
     const stat = statOf(abs);
@@ -409,17 +383,4 @@ export default async function scanRoutes(app: FastifyInstance): Promise<void> {
     return { exists: true, path: rel, header, rows: body.slice(-200).reverse().map((l) => l.split('\t')), total: body.length };
   });
 
-  // ---- schedule ----
-  app.get('/scan/schedules', async () => ({ schedules: listSchedules(), info: schedulerInfo(), running: runningScan(), now: new Date().toISOString() }));
-
-  app.post('/scan/schedules', async (req) => createSchedule(req.body ?? {}));
-
-  app.patch('/scan/schedules/:id', async (req) => updateSchedule(String((req.params as any).id), req.body ?? {}));
-
-  app.delete('/scan/schedules/:id', async (req) => {
-    deleteSchedule(String((req.params as any).id));
-    return { deleted: true };
-  });
-
-  app.post('/scan/schedules/:id/run', async (req) => runScheduleNow(String((req.params as any).id)));
 }
