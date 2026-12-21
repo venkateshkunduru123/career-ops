@@ -1,0 +1,11 @@
+node_modules/
+dist/
+# Local UI state: settings, job logs, chat sessions, file backups. Personal data — never commit.
+.state/
+# Development sandbox data root (copied from career-ops examples).
+.sandbox*/
+*.log
+.env
+.env.local
+.DS_Store
+Thumbs.db

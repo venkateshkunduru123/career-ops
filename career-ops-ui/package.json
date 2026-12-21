@@ -1,0 +1,51 @@
+{
+  "name": "career-ops-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A complete local web UI for career-ops: every script, every AI mode and every config file, from the browser.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "app": "node scripts/dev.mjs --app",
+    "app:sandbox": "node scripts/dev.mjs --app --sandbox",
+    "dev": "node scripts/dev.mjs",
+    "dev:sandbox": "node scripts/dev.mjs --sandbox",
+    "build": "vite build",
+    "start": "node scripts/dev.mjs --start",
+    "start:sandbox": "node scripts/dev.mjs --start --sandbox",
+    "sandbox": "node scripts/make-sandbox.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --test \"tests/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@codemirror/lang-json": "^6.0.2",
+    "@codemirror/lang-markdown": "^6.5.3",
+    "@codemirror/lang-yaml": "^6.1.4",
+    "@fastify/static": "^11.0.0",
+    "@tanstack/react-query": "^5.108.9",
+    "@uiw/react-codemirror": "^4.25.15",
+    "clsx": "^2.1.1",
+    "fastify": "^5.12.10",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "react-router": "^7.18.8",
+    "remark-gfm": "^4.0.1",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "playwright": "^1.66.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  }
+}
