@@ -124,10 +124,10 @@ export async function execTool(id: string, values: ToolValues = {}, opts: { time
 }
 
 /** Start a tool as a background job with a live log. */
-export function startToolJob(id: string, values: ToolValues = {}, title?: string): JobRecord {
+export function startToolJob(id: string, values: ToolValues = {}, title?: string, opts: { env?: Record<string, string> } = {}): JobRecord {
   const tool = requireTool(id);
   const built = buildArgs(tool, values);
   const job = createJob('tool', title || tool.title, { toolId: tool.id, script: tool.script, argv: built.argv, output: tool.output });
-  void runScriptJob(job.id, tool.script, built.argv, { stdin: built.stdin, okExitCodes: tool.okExitCodes }).finally(() => cleanup(built.tempFiles));
+  void runScriptJob(job.id, tool.script, built.argv, { stdin: built.stdin, okExitCodes: tool.okExitCodes, env: opts.env }).finally(() => cleanup(built.tempFiles));
   return job;
 }
