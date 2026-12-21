@@ -67,7 +67,7 @@ function Sidebar({ collapsed, onToggle, onSearch }: { collapsed: boolean; onTogg
 
       <nav className={cx('min-h-0 flex-1 overflow-y-auto py-3', collapsed ? 'px-2' : 'px-3')}>
         {NAV.map((group, gi) => (
-          <div key={gi} className="mb-3">
+          <div key={gi} className="mb-2.5">
             {group.label && !collapsed && <div className="mb-1 px-2 text-[11px] font-semibold uppercase tracking-wider text-muted">{group.label}</div>}
             {group.label && collapsed && <div className="mx-2 mb-2 border-t border-line" />}
             {group.items.map((item) => (
@@ -77,7 +77,7 @@ function Sidebar({ collapsed, onToggle, onSearch }: { collapsed: boolean; onTogg
                 end={item.to === '/'}
                 title={collapsed ? item.label : undefined}
                 className={({ isActive }) =>
-                  cx('mb-0.5 flex h-9 items-center gap-2.5 rounded-lg text-[13.5px] font-medium transition-colors', collapsed ? 'justify-center' : 'px-2.5',
+                  cx('mb-0.5 flex h-[34px] items-center gap-2.5 rounded-lg text-[13.5px] font-medium transition-colors', collapsed ? 'justify-center' : 'px-2.5',
                     isActive ? 'bg-accent-soft text-accent-soft-ink' : 'text-ink-2 hover:bg-surface-2 hover:text-ink')
                 }
               >

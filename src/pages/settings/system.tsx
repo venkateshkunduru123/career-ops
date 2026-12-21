@@ -175,14 +175,17 @@ function SetupCheck() {
       {doctor.error && <ErrorBlock error={doctor.error} onRetry={() => void doctor.refetch()} />}
       {doctor.data && (
         <div className="space-y-2">
-          {doctor.data.missing.length === 0 && doctor.data.unpersonalized.length === 0 && doctor.data.warnings.length === 0 && <Callout tone="ok">Everything is in place.</Callout>}
+          {doctor.data.missing.length === 0 && doctor.data.unpersonalized.length === 0 && <Callout tone="ok">Your CV, profile, targeting and scanner files are in place.</Callout>}
           {doctor.data.missing.length > 0 && <Callout tone="danger" title="Missing files">{doctor.data.missing.join(', ')}</Callout>}
           {doctor.data.unpersonalized.map((u) => (
             <Callout key={u.path} tone="warn" title={`${u.path} is not personalized`}>{u.reason}. Effect: {u.impact}.</Callout>
           ))}
-          {doctor.data.warnings.map((w, i) => (
-            <Callout key={i} tone="info"><span className="whitespace-pre-wrap">{w}</span></Callout>
-          ))}
+          {doctor.data.warnings
+            // The check repeats each "not personalized" finding as a warning; show it once.
+            .filter((w) => !doctor.data!.unpersonalized.some((u) => w.startsWith(u.path)))
+            .map((w, i) => (
+              <Callout key={i} tone="info"><span className="whitespace-pre-wrap">{w}</span></Callout>
+            ))}
         </div>
       )}
     </Card>
