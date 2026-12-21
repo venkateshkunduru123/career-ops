@@ -218,19 +218,24 @@ export function Stat({ label, value, hint, tone }: { label: string; value: React
 // ---- form controls -----------------------------------------------------------
 
 const CONTROL =
-  'w-full rounded-lg border border-line-strong bg-surface px-3 text-sm text-ink placeholder:text-muted/70 transition-colors hover:border-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25 disabled:bg-surface-2 disabled:text-muted';
+  'rounded-lg border border-line-strong bg-surface px-3 text-sm text-ink placeholder:text-muted/70 transition-colors hover:border-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25 disabled:bg-surface-2 disabled:text-muted';
+
+/** Full width unless the caller sets a width of its own ("w-48", "flex-1", …). */
+function controlWidth(className?: string): string {
+  return /(^|\s)(w-|flex-1|grow)/.test(className ?? '') ? '' : 'w-full';
+}
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(function Input({ className, ...rest }, ref) {
-  return <input ref={ref} className={cx(CONTROL, 'h-9', className)} {...rest} />;
+  return <input ref={ref} className={cx(CONTROL, controlWidth(className), 'h-9', className)} {...rest} />;
 });
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<HTMLTextAreaElement>>(function Textarea({ className, rows = 4, ...rest }, ref) {
-  return <textarea ref={ref} rows={rows} className={cx(CONTROL, 'py-2 leading-relaxed', className)} {...rest} />;
+  return <textarea ref={ref} rows={rows} className={cx(CONTROL, controlWidth(className), 'py-2 leading-relaxed', className)} {...rest} />;
 });
 
 export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement>>(function Select({ className, children, ...rest }, ref) {
   return (
-    <select ref={ref} className={cx(CONTROL, 'h-9 pr-8', className)} {...rest}>
+    <select ref={ref} className={cx(CONTROL, controlWidth(className), 'h-9 pr-8', className)} {...rest}>
       {children}
     </select>
   );
