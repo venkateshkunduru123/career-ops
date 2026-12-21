@@ -14,7 +14,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const UI_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const CODE = path.resolve(process.env.CAREER_OPS_CODE_ROOT || path.join(UI_ROOT, '..', 'career-ops'));
+const CODE = path.resolve(process.env.CAREER_OPS_CODE_ROOT || path.join(UI_ROOT, '..'));
 // CAREER_OPS_UI_SANDBOX lets several sandboxes exist side by side (one per parallel task).
 const SANDBOX = path.resolve(UI_ROOT, process.env.CAREER_OPS_UI_SANDBOX || '.sandbox');
 const DATA = path.join(SANDBOX, 'data');

@@ -149,6 +149,8 @@ export function checkBash(command, { codeRoot, cwd }) {
   if (!existsSync(abs)) return `\`${script}\` does not exist in the career-ops checkout.`;
   const rel = relInside(codeRoot, abs);
   if (rel.startsWith('node_modules/') || rel.includes('/node_modules/')) return 'scripts inside node_modules cannot be run.';
+  // This app's own scripts live inside the checkout; an agent never runs them.
+  if (rel.toLowerCase().startsWith('career-ops-ui/')) return 'scripts belonging to the web app cannot be run by an agent.';
   return scriptPolicy(rel.toLowerCase(), words.slice(2));
 }
 

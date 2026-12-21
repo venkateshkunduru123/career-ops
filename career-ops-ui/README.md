@@ -2,22 +2,40 @@
 
 A local web app for [career-ops](https://github.com/santifer/career-ops): everything it can do, from the browser. No terminal, no text editor.
 
-It runs on your own computer, talks only to `localhost`, and drives the career-ops folder next to it without changing any of career-ops' code.
+It runs on your own computer, talks only to `localhost`, and drives the career-ops checkout it sits in without changing any of career-ops' code.
 
 ## Start it
 
-Double-click **`Career Ops UI.cmd`**, or run:
+Double-click **`Career Ops UI.cmd`** in this folder, or run:
 
 ```bash
+cd career-ops-ui
 npm install     # first time only
 npm run app     # builds if needed, starts the app, opens your browser
 ```
 
 The app opens at <http://127.0.0.1:4310>. Close the terminal window to stop it.
 
-Requirements: Node.js 24 or newer, the career-ops folder (by default `../career-ops`; change it in Settings → System & updates), and for the AI workflows the [Claude Code](https://claude.com/claude-code) command-line tool, signed in.
+Requirements: Node.js 24 or newer, the career-ops checkout around this folder (you can point it elsewhere in Settings → System & updates), and for the AI workflows the [Claude Code](https://claude.com/claude-code) command-line tool, signed in.
 
 To try it without touching your real files, run `npm run app:sandbox`. It uses sample data in `.sandbox/`.
+
+## Getting career-ops updates
+
+All of this app is in `career-ops-ui/`, a folder upstream does not have, so pulling upstream changes cannot conflict with it.
+
+```bash
+git remote add upstream https://github.com/santifer/career-ops.git   # once
+git pull upstream main                                              # whenever you want updates
+```
+
+On GitHub, **Sync fork → Update branch** does the same. **Never choose "Discard commits"**: that deletes this folder from your fork.
+
+On a new clone, tell career-ops' updater the folder is yours:
+
+```bash
+echo career-ops-ui/ >> config/local-paths.txt
+```
 
 ## What is where
 

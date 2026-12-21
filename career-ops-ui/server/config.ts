@@ -32,7 +32,8 @@ const SETTINGS_FILE = path.join(STATE_DIR, 'settings.json');
 
 function defaults(): UiSettings {
   return {
-    codeRoot: path.resolve(UI_ROOT, '..', 'career-ops'),
+    // This app lives in the career-ops-ui/ folder of the checkout it drives.
+    codeRoot: path.resolve(UI_ROOT, '..'),
     dataRootOverride: null,
     agent: { bin: 'claude', model: null, maxParallel: 2, timeoutMinutes: 30 },
   };

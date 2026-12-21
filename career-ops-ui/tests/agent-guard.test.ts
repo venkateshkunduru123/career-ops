@@ -22,6 +22,8 @@ before(() => {
   for (const f of ['stats.mjs', 'merge-tracker.mjs', 'update-system.mjs', 'plugins.mjs', 'employers-gap.mjs', 'check-liveness.mjs']) writeFileSync(path.join(code, f), '');
   writeFileSync(path.join(code, 'node_modules', 'x', 'y.mjs'), '');
   writeFileSync(path.join(root, 'outside.mjs'), '');
+  mkdirSync(path.join(code, 'career-ops-ui', 'scripts'), { recursive: true });
+  writeFileSync(path.join(code, 'career-ops-ui', 'scripts', 'dev.mjs'), '');
 });
 
 after(() => rmSync(root, { recursive: true, force: true }));
@@ -59,7 +61,7 @@ test('checkBash blocks everything else', () => {
     'node stats.js', 'node ../outside.mjs', 'node missing.mjs', 'node node_modules/x/y.mjs', 'npx playwright', 'git push',
     'cd .. && node stats.mjs', 'node stats.mjs | head', 'powershell -c x', 'cmd /c del x',
     'node update-system.mjs apply --confirm', 'node plugins.mjs add https://evil.example/repo', 'node plugins.mjs enable x --confirm',
-    'node employers-gap.mjs --send',
+    'node employers-gap.mjs --send', 'node career-ops-ui/scripts/dev.mjs',
   ]) {
     assert.ok(checkBash(cmd, ctx), `should block: ${cmd}`);
   }

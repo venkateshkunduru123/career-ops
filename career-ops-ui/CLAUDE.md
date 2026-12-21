@@ -1,17 +1,12 @@
 # Career Ops UI
 
-A local web app that puts all of [career-ops](../career-ops) behind a browser: every script, every AI mode, every configuration file. The person using it should never need a terminal or a text editor.
+A local web app that puts all of [career-ops](..) behind a browser: every script, every AI mode, every configuration file. The person using it should never need a terminal or a text editor.
 
-Two folders are involved:
-
-| Folder | Role | May this project change it? |
-|---|---|---|
-| `career-ops-ui/` (this repo) | The UI: server + browser app | Yes |
-| `../career-ops/` | The job-search system the UI drives (a fork of an upstream project) | **No code changes, ever.** See the rules below. |
+This folder, `career-ops-ui/`, lives inside a **fork** of career-ops. The folder around it (`..`) is the upstream project, which the fork pulls updates from often.
 
 ## Hard rules
 
-1. **Never edit career-ops code.** Nothing in this repo, and no one working on it, changes scripts, modes, templates or docs in the career-ops checkout. All new code lives here. Reading the checkout is fine.
+1. **All changes stay inside `career-ops-ui/`.** Never edit, move or delete an upstream file (scripts, modes, templates, docs, `.gitignore`, `package.json` above this folder). That is what keeps upstream updates free of merge conflicts. Reading them is fine. The folder is declared fork-owned in `../config/local-paths.txt` (git-ignored, so create it on a new clone; see README).
 2. **Never touch the user's real data while developing or testing.** The real user files (CV, profile, tracker, reports) live in the career-ops checkout. Every dev server, test and manual script run uses a sandbox data root (`npm run dev:sandbox`, or `CAREER_OPS_ROOT=<this repo>/.sandbox/data`). If a command would run against the real data root, do not run it.
 3. **The app writes only user-layer files**, the list in `shared/user-layer.mjs` (from career-ops `DATA_CONTRACT.md`), and only when the person clicks something. Every text write goes through `writeTextFile()` in `server/core/files.ts`: conflict check, backup, atomic replace.
 4. **Change career-ops data through career-ops' own scripts** where one exists. Status changes go through `set-status.mjs`; new tracker rows through a tracker-addition file and `merge-tracker.mjs`; inbox skips through `inbox-skip.mjs`. Do not re-implement a writer that career-ops already has. The files in `MANAGED_FILES` (`shared/user-layer.mjs`) are never hand-written by this app.
